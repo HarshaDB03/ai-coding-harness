@@ -18,8 +18,13 @@ async function main() {
     baseURL: baseURL,
   });
 
+  let modelName = process.env.MODEL_NAME
+  if (!modelName) {
+    modelName = "anthropic/claude-haiku-4.5"
+  }
+
   const response = await client.chat.completions.create({
-    model: "anthropic/claude-haiku-4.5",
+    model: modelName,
     messages: [{ role: "user", content: prompt }],
     tools: [{
       "type": "function",
