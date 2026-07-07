@@ -2,11 +2,12 @@ import OpenAI from "openai";
 
 async function main() {
   const [, , flag, prompt] = process.argv;
-  const apiKey = process.env.OPENROUTER_API_KEY || process.env.OPENROUTER_API_KEY;
-
+  const apiKey = process.env.OPENROUTER_API_KEY;
+  const baseURL =
+    process.env.OPENROUTER_BASE_URL ?? "https://openrouter.ai/api/v1";
 
   if (!apiKey) {
-    throw new Error("OPENAI_API_KEY is not set");
+    throw new Error("OPENROUTER_API_KEY is not set");
   }
   if (flag !== "-p" || !prompt) {
     throw new Error("error: -p flag is required");
@@ -14,11 +15,11 @@ async function main() {
 
   const client = new OpenAI({
     apiKey: apiKey,
+    baseURL: baseURL,
   });
 
-  const model_name = "gpt-5.4-mini"
   const response = await client.chat.completions.create({
-    model: model_name,
+    model: "anthropic/claude-haiku-4.5",
     messages: [{ role: "user", content: prompt }],
     tools: [{
       "type": "function",
