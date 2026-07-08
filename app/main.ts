@@ -1,4 +1,5 @@
 import OpenAI from "openai";
+import handleToolCall from "./handleToolCalls";
 
 async function main() {
   const [, , flag, prompt] = process.argv;
@@ -52,8 +53,19 @@ async function main() {
   // You can use print statements as follows for debugging, they'll be visible when running tests.
   console.error("Logs from your program will appear here!");
 
-  // TODO: Uncomment the lines below to pass the first stage
-  console.log(response.choices[0].message.content);
+
+  const toolCalls = response.choices[0].message.tool_calls;
+  if (!toolCalls || toolCalls.length === 0) {
+    const content = response.choices[0].message.content;
+    if (content) {
+      console.log(content);
+      return;
+    }
+    throw new Error("no tool calls in response");
+  }
+
+  const result = await handleToolCall(toolCalls[0]);
+  console.log(result);
 }
 
 main();
