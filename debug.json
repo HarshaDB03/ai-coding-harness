@@ -1,0 +1,33 @@
+[
+    {
+        "role": "user",
+        "content": "Read `codecrafters.yml` and return its contents. Respond with only file contents, no surrounding text/backticks."
+    },
+    {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+            {
+                "id": "call_UUNTZn2a7yjFVsaebZRgPxwT",
+                "type": "function",
+                "function": {
+                    "name": "Read",
+                    "arguments": "{\"file_path\":\"codecrafters.yml\"}"
+                }
+            }
+        ],
+        "refusal": null,
+        "annotations": []
+    },
+    {
+        "role": "tool",
+        "tool_call_id": "call_UUNTZn2a7yjFVsaebZRgPxwT",
+        "content": "# Set this to true if you want debug logs.\n#\n# These can be VERY verbose, so we suggest turning them off\n# unless you really need them.\ndebug: false\n\n# Use this to change the TypeScript version used to run your code\n# on Codecrafters.\n#\n# Available versions: bun-1.3\nbuildpack: bun-1.3"
+    },
+    {
+        "role": "assistant",
+        "content": "# Set this to true if you want debug logs.\n#\n# These can be VERY verbose, so we suggest turning them off\n# unless you really need them.\ndebug: false\n\n# Use this to change the TypeScript version used to run your code\n# on Codecrafters.\n#\n# Available versions: bun-1.3\nbuildpack: bun-1.3",
+        "refusal": null,
+        "annotations": []
+    }
+]
