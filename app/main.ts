@@ -8,6 +8,8 @@ import ToolsRegistry from "./toolsRegistery";
 const toolRegistry = new ToolsRegistry();
 toolRegistry.registerTool("Read", tools.Read.func, tools.Read.schema);
 toolRegistry.registerTool("Write", tools.Write.func, tools.Write.schema);
+toolRegistry.registerTool("Bash", tools.Bash.func, tools.Bash.schema);
+
 async function main() {
   const [, , flag, prompt] = process.argv;
   const apiKey = process.env.OPENROUTER_API_KEY;
