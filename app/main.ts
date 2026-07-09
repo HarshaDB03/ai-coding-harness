@@ -1,8 +1,13 @@
 import OpenAI from "openai";
 import handleToolCall from "./handleToolCalls";
 import type { ChatCompletionMessageParam } from "openai/resources";
+import tools from "./tools";
 import LLM from "./llm";
+import ToolsRegistry from "./toolsRegistery";
 
+const toolRegistry = new ToolsRegistry();
+toolRegistry.registerTool("Read", tools.Read.func, tools.Read.schema);
+toolRegistry.registerTool("Write", tools.Write.func, tools.Write.schema);
 async function main() {
   const [, , flag, prompt] = process.argv;
   const apiKey = process.env.OPENROUTER_API_KEY;
@@ -23,10 +28,10 @@ async function main() {
   }
 
 
-  const llm = new LLM(apiKey, baseURL);
+  const llm = new LLM(apiKey, baseURL, toolRegistry);
   let messages: ChatCompletionMessageParam[] = [{ role: "user", content: prompt }]
 
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 20; i++) {
 
     const response = await llm.chatCompletion(modelName, messages);
 
@@ -52,9 +57,9 @@ async function main() {
     }
 
     for (const toolCall of toolCalls) {
-      // console.log("Tool call:", toolCall);
-      const result = await handleToolCall(toolCall);
-      messages.push({ role: "tool", tool_call_id: toolCall.id, content: result });
+      console.log("Tool call:", toolCall);
+      const result = await handleToolCall(toolRegistry, toolCall);
+      messages.push({ role: "tool", tool_call_id: toolCall.id, content: JSON.stringify(result) });
     }
 
   }
